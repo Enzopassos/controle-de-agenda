@@ -76,10 +76,12 @@ body {
 
 .conteudo-principal {
   flex: 1;
+  min-width: 0;
   padding: 2rem 2.5rem;
   display: flex;
   flex-direction: column;
   overflow-y: auto;
+  overflow-x: hidden;
 }
 
 /* Menu Lateral (Sidebar) modularizado em src/componentes/MenuLateral.css */
@@ -889,5 +891,11 @@ body {
 @media (max-width: 1100px) {
   .dashboard-split {
     grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 767px) {
+  .conteudo-principal {
+    padding: 1.25rem 1rem;
   }
 }
