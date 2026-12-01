@@ -422,6 +422,7 @@ export const Calendario = () => {
           <ModalDeFerias
             aoFechar={() => setModalFeriasAberto(false)}
             aoSalvar={adicionarVariosEventos}
+            eventos={eventos}
           />
         </ErrorBoundary>
       )}

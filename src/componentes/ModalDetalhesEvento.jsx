@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { createPortal } from 'react-dom';
 import {
   Calendar,
@@ -20,6 +20,23 @@ export const ModalDetalhesEvento = ({
   resolverInformacoesTipo,
 }) => {
   const [lightboxAberto, setLightboxAberto] = useState(false);
+
+  useEffect(() => {
+    if (!evento) return;
+
+    const lidarComTeclaEsc = (e) => {
+      if (e.key === 'Escape') {
+        if (lightboxAberto) {
+          setLightboxAberto(false);
+        } else {
+          aoFechar();
+        }
+      }
+    };
+
+    window.addEventListener('keydown', lidarComTeclaEsc);
+    return () => window.removeEventListener('keydown', lidarComTeclaEsc);
+  }, [evento, lightboxAberto, aoFechar]);
 
   if (!evento) return null;
 
@@ -48,7 +65,13 @@ export const ModalDetalhesEvento = ({
   const temAnexo = Boolean(evento.anexo_url);
 
   const conteudoModal = (
-    <div className="modal-detalhes-overlay" onClick={aoFechar}>
+    <div
+      className="modal-detalhes-overlay"
+      onClick={aoFechar}
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="modal-detalhes-titulo-id"
+    >
       <div className="modal-detalhes-container" onClick={(e) => e.stopPropagation()}>
         {/* Cabeçalho */}
         <div className="modal-detalhes-cabecalho">
@@ -63,7 +86,7 @@ export const ModalDetalhesEvento = ({
             >
               {infoTipo.nome}
             </span>
-            <h3 className="modal-detalhes-titulo">{evento.titulo}</h3>
+            <h3 id="modal-detalhes-titulo-id" className="modal-detalhes-titulo">{evento.titulo}</h3>
           </div>
           <button
             type="button"

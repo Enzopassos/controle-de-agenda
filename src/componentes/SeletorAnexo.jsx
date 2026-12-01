@@ -1,4 +1,4 @@
-import React, { useState, useRef } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import {
   Paperclip,
   UploadCloud,
@@ -21,6 +21,16 @@ export const SeletorAnexo = ({
 
   const inputArquivoRef = useRef(null);
   const arquivoBrutoCacheRef = useRef(null);
+
+  // Revoga ObjectURLs anteriores ao substituir o anexo ou desmontar o componente
+  useEffect(() => {
+    const urlPreviaAtual = anexo?.urlPrevia;
+    return () => {
+      if (urlPreviaAtual && urlPreviaAtual.startsWith('blob:')) {
+        URL.revokeObjectURL(urlPreviaAtual);
+      }
+    };
+  }, [anexo?.urlPrevia]);
 
   // Manipula a seleção de arquivo via input ou drag & drop
   const processarArquivoSelecionado = (arquivo) => {
@@ -96,9 +106,6 @@ export const SeletorAnexo = ({
 
   // Remover anexo selecionado
   const removerAnexo = () => {
-    if (anexo?.urlPrevia) {
-      URL.revokeObjectURL(anexo.urlPrevia);
-    }
     arquivoBrutoCacheRef.current = null;
     aoMudar(null);
   };

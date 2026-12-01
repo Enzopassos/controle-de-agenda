@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { createPortal } from 'react-dom';
 import { formatarData } from '../utils/dataUtils';
 import { useColaboradores } from '../hooks/useColaboradores';
@@ -6,7 +6,7 @@ import { useTiposRegistro } from '../hooks/useTiposRegistro';
 import { TIPOS_PADRAO_FALLBACK } from '../utils/corUtils';
 import { SeletorAnexo } from './SeletorAnexo';
 import { storageServico } from '../servicos/storageServico';
-import { RotateCw, AlertCircle } from 'lucide-react';
+import { RotateCw, AlertCircle, X } from 'lucide-react';
 
 export const ModalDeEvento = ({ data, aoFechar, aoSalvar }) => {
   const [titulo, setTitulo] = useState('');
@@ -15,6 +15,21 @@ export const ModalDeEvento = ({ data, aoFechar, aoSalvar }) => {
   const [anexo, setAnexo] = useState(null);
   const [salvando, setSalvando] = useState(false);
   const [erro, setErro] = useState(null);
+
+  useEffect(() => {
+    const lidarComTeclaEsc = (evento) => {
+      if (
+        evento.key === 'Escape' &&
+        !salvando &&
+        !document.querySelector('.modal-corte-overlay')
+      ) {
+        aoFechar();
+      }
+    };
+
+    window.addEventListener('keydown', lidarComTeclaEsc);
+    return () => window.removeEventListener('keydown', lidarComTeclaEsc);
+  }, [salvando, aoFechar]);
   
   const { colaboradores, carregando: carregandoColaboradores } = useColaboradores();
   const { tipos, obterTipoPorChave, carregando: carregandoTipos } = useTiposRegistro();
@@ -101,9 +116,27 @@ export const ModalDeEvento = ({ data, aoFechar, aoSalvar }) => {
   };
 
   const conteudoModal = (
-    <div className="modal-overlay" onClick={aoFechar} style={{ zIndex: 9999 }}>
+    <div
+      className="modal-overlay"
+      onClick={salvando ? undefined : aoFechar}
+      style={{ zIndex: 9999 }}
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="modal-evento-titulo"
+    >
       <div className="modal-conteudo" onClick={(e) => e.stopPropagation()}>
-        <h3>Agendar no Calendário</h3>
+        <button
+          type="button"
+          className="btn-fechar-modal-padrao"
+          onClick={aoFechar}
+          disabled={salvando}
+          title="Fechar janela"
+          aria-label="Fechar janela"
+        >
+          <X size={18} />
+        </button>
+
+        <h3 id="modal-evento-titulo" style={{ paddingRight: '2rem' }}>Agendar no Calendário</h3>
         <p className="modal-data">{dataFormatadaTexto}</p>
 
         {erro && (

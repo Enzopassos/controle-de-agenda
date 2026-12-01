@@ -84,303 +84,7 @@ body {
   overflow-x: hidden;
 }
 
-/* Menu Lateral (Sidebar) modularizado em src/componentes/MenuLateral.css */
-
-
-.calendario-container {
-  background: var(--glass-bg);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  border-radius: 24px;
-  border: 1px solid var(--border-color);
-  box-shadow: var(--glass-shadow);
-  width: 100%;
-  max-width: 100%; /* Expandido para usar o espaço da nova tela */
-  flex: 1; /* Permite que o calendário cresça */
-  padding: 2.5rem;
-  display: flex;
-  flex-direction: column;
-  gap: 2rem;
-}
-
-.calendario-cabecalho {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
-
-.calendario-cabecalho h2 {
-  font-size: 2rem;
-  font-weight: 700;
-  color: var(--text-primary);
-  text-transform: capitalize;
-}
-
-.titulo-mes-clicavel {
-  cursor: pointer;
-  padding: 0.5rem 1rem;
-  border-radius: 12px;
-  transition: all 0.2s;
-  margin-left: -1rem; /* Compensa o padding para alinhar à esquerda */
-}
-.titulo-mes-clicavel:hover {
-  background: white;
-  box-shadow: 0 4px 12px rgba(0,0,0,0.05);
-  color: var(--primary);
-}
-
-.btn-navegacao {
-  background: white;
-  border: 1px solid #e2e8f0;
-  border-radius: 12px;
-  width: 44px;
-  height: 44px;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  cursor: pointer;
-  transition: all 0.2s ease;
-  font-size: 1.25rem;
-  color: var(--text-secondary);
-  font-weight: bold;
-}
-
-.btn-navegacao:hover {
-  background: var(--primary);
-  color: white;
-  border-color: var(--primary);
-  transform: translateY(-2px);
-  box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
-}
-
-/* Grade do Calendário */
-.calendario-grade {
-  display: grid;
-  grid-template-columns: repeat(7, 1fr);
-  gap: 1rem;
-}
-
-.dias-semana {
-  display: contents;
-}
-
-.dia-semana-item {
-  text-align: center;
-  font-weight: 700;
-  color: var(--text-secondary);
-  padding-bottom: 0.5rem;
-  font-size: 0.95rem;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-}
-
-.dia-celula {
-  background: white;
-  border-radius: 16px;
-  min-height: 120px;
-  padding: 0.75rem;
-  border: 2px solid transparent;
-  transition: all 0.2s ease;
-  display: flex;
-  flex-direction: column;
-  gap: 0.25rem;
-  cursor: pointer;
-  box-shadow: 0 2px 4px rgba(0,0,0,0.02);
-}
-
-.dia-celula:hover {
-  border-color: var(--primary);
-  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.06);
-  transform: translateY(-3px);
-}
-
-.dia-celula.vazio {
-  background: transparent;
-  cursor: default;
-  box-shadow: none;
-}
-.dia-celula.vazio:hover {
-  border-color: transparent;
-  box-shadow: none;
-  transform: none;
-}
-
-.dia-celula.domingo {
-  background-color: #f8fafc;
-}
-.dia-celula.domingo .dia-numero {
-  color: #94a3b8;
-  background-color: #e2e8f0;
-}
-
-/* Destaque sutil na célula do dia para férias e folgas (férias priorizadas) */
-.dia-celula.tem-ferias {
-  background-color: #fffaf5;
-  border-color: #fed7aa;
-}
-
-.dia-celula.tem-ferias .dia-numero {
-  background: #ffedd5;
-  color: #9a3412;
-  font-weight: 700;
-}
-
-.dia-celula.tem-folga:not(.tem-ferias) {
-  background-color: #fffcfc;
-  border-color: #fecaca;
-}
-
-.dia-celula.tem-folga:not(.tem-ferias) .dia-numero {
-  background: #fee2e2;
-  color: #991b1b;
-  font-weight: 700;
-}
-
-.dia-celula.tem-ferias:hover {
-  border-color: #f97316;
-}
-
-.dia-celula.tem-folga:not(.tem-ferias):hover {
-  border-color: #ef4444;
-}
-
-.dia-celula-cabecalho {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  width: 100%;
-  margin-bottom: 0.35rem;
-}
-
-.badge-multi-folgas {
-  background: #fee2e2;
-  color: #991b1b;
-  border: 1px solid #fca5a5;
-  border-radius: 9999px;
-  padding: 2px 7px;
-  font-size: 0.68rem;
-  font-weight: 700;
-  letter-spacing: -0.01em;
-  display: inline-flex;
-  align-items: center;
-  gap: 3px;
-  box-shadow: 0 1px 2px rgba(239, 68, 68, 0.12);
-}
-
-/* Badge de múltiplas ausências priorizando a cor de férias */
-.badge-multi-folgas.com-ferias {
-  background: var(--ferias-bg, #ffedd5);
-  color: var(--ferias-text, #9a3412);
-  border-color: var(--ferias-border, #f97316);
-  box-shadow: 0 1px 3px rgba(249, 115, 22, 0.2);
-}
-
-.dia-numero {
-  font-weight: 600;
-  font-size: 1.1rem;
-  color: var(--text-secondary);
-  margin-left: auto;
-  background: #f1f5f9;
-  width: 30px;
-  height: 30px;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  border-radius: 50%;
-}
-
-.dia-celula:hover .dia-numero {
-  background: var(--primary);
-  color: white;
-}
-
-/* Eventos */
-.evento-badge {
-  font-size: 0.75rem;
-  padding: 0.4rem 0.5rem;
-  border-radius: 8px;
-  font-weight: 500;
-  line-height: 1.2;
-  position: relative;
-  transition: opacity 0.2s;
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-}
-
-.evento-badge.folga {
-  background: var(--folga-bg);
-  color: var(--folga-text);
-  border-left: 4px solid #ef4444;
-}
-
-.evento-badge.ferias {
-  background: var(--ferias-bg);
-  color: var(--ferias-text);
-  border-left: 4px solid var(--ferias-border);
-}
-
-.evento-badge.evento {
-  background: var(--evento-bg);
-  color: var(--evento-text);
-  border-left: 4px solid #3b82f6;
-}
-
-.btn-remover-evento {
-  position: absolute;
-  top: 4px;
-  right: 4px;
-  background: rgba(255,255,255,0.5);
-  border: none;
-  border-radius: 4px;
-  width: 18px;
-  height: 18px;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  cursor: pointer;
-  font-size: 0.8rem;
-  color: inherit;
-  opacity: 0;
-  transition: opacity 0.2s, background 0.2s;
-}
-
-.evento-badge:hover .btn-remover-evento {
-  opacity: 1;
-}
-
-.btn-remover-evento:hover {
-  background: rgba(255,255,255,0.9);
-}
-
-/* Botão Lançar Férias */
-.btn-lancar-ferias {
-  background: #fff7ed;
-  border: 1px solid #fdba74;
-  color: #ea580c;
-  font-size: 0.85rem;
-  font-weight: 600;
-  padding: 0.55rem 0.95rem;
-  border-radius: 10px;
-  cursor: pointer;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.45rem;
-  transition: all 0.2s ease;
-  box-shadow: 0 1px 3px rgba(234, 88, 12, 0.12);
-}
-
-.btn-lancar-ferias:hover {
-  background: #ffedd5;
-  color: #c2410c;
-  border-color: #fb923c;
-  transform: translateY(-1px);
-  box-shadow: 0 4px 10px rgba(234, 88, 12, 0.2);
-}
-
-.btn-lancar-ferias:active {
-  transform: translateY(0);
-}
+/* Menu Lateral e Calendário modularizados em seus respectivos componentes */
 
 /* Modal */
 .modal-overlay {
@@ -411,9 +115,38 @@ body {
   max-height: calc(100dvh - 2rem);
   overflow-y: auto;
   overflow-x: hidden;
+  position: relative;
   box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
   transform: translateY(20px);
   animation: slideUp 0.3s forwards cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.btn-fechar-modal-padrao {
+  position: absolute;
+  top: 1.25rem;
+  right: 1.25rem;
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  background-color: #f1f5f9;
+  border: 1px solid #e2e8f0;
+  color: #64748b;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.btn-fechar-modal-padrao:hover:not(:disabled) {
+  background-color: #fee2e2;
+  color: #dc2626;
+  border-color: #fca5a5;
+}
+
+.btn-fechar-modal-padrao:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
 }
 
 .modal-conteudo::-webkit-scrollbar {

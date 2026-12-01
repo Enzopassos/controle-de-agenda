@@ -1,12 +1,12 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect, useMemo } from 'react';
 import { createPortal } from 'react-dom';
-import { Palmtree, Calendar, User, FileText, AlertCircle, RotateCw } from 'lucide-react';
+import { Palmtree, Calendar, User, FileText, AlertCircle, AlertTriangle, RotateCw, X } from 'lucide-react';
 import { useColaboradores } from '../hooks/useColaboradores';
 import { formatarData } from '../utils/dataUtils';
 import { SeletorAnexo } from './SeletorAnexo';
 import { storageServico } from '../servicos/storageServico';
 
-export const ModalDeFerias = ({ aoFechar, aoSalvar }) => {
+export const ModalDeFerias = ({ aoFechar, aoSalvar, eventos = [] }) => {
   const { colaboradores, carregando: carregandoColaboradores } = useColaboradores();
 
   const dataHoje = new Date();
@@ -20,6 +20,21 @@ export const ModalDeFerias = ({ aoFechar, aoSalvar }) => {
   const [salvando, setSalvando] = useState(false);
   const [erro, setErro] = useState(null);
 
+  useEffect(() => {
+    const lidarComTeclaEsc = (evento) => {
+      if (
+        evento.key === 'Escape' &&
+        !salvando &&
+        !document.querySelector('.modal-corte-overlay')
+      ) {
+        aoFechar();
+      }
+    };
+
+    window.addEventListener('keydown', lidarComTeclaEsc);
+    return () => window.removeEventListener('keydown', lidarComTeclaEsc);
+  }, [salvando, aoFechar]);
+
   // Calcula a quantidade de dias do período
   const calcularQuantidadeDias = () => {
     if (!dataInicio || !dataFim) return 0;
@@ -31,6 +46,21 @@ export const ModalDeFerias = ({ aoFechar, aoSalvar }) => {
   };
 
   const quantidadeDias = calcularQuantidadeDias();
+
+  // Verifica se o colaborador já possui registros no período selecionado
+  const conflitosNoPeriodo = useMemo(() => {
+    if (!colaboradorId || !dataInicio || !dataFim || dataFim < dataInicio) {
+      return [];
+    }
+    return (eventos || []).filter((evento) => {
+      const idColab = evento.colaborador_id ?? evento.colaborador?.id;
+      return (
+        String(idColab ?? '') === String(colaboradorId) &&
+        evento.data >= dataInicio &&
+        evento.data <= dataFim
+      );
+    });
+  }, [eventos, colaboradorId, dataInicio, dataFim]);
 
   const lidarComEnvio = async (e) => {
     e.preventDefault();
@@ -99,9 +129,27 @@ export const ModalDeFerias = ({ aoFechar, aoSalvar }) => {
   };
 
   const conteudoModal = (
-    <div className="modal-overlay" onClick={aoFechar} style={{ zIndex: 9999 }}>
+    <div
+      className="modal-overlay"
+      onClick={salvando ? undefined : aoFechar}
+      style={{ zIndex: 9999 }}
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="modal-ferias-titulo"
+    >
       <div className="modal-conteudo" onClick={(e) => e.stopPropagation()}>
-        <div style={{ display: 'flex', alignItems: 'center', gap: '0.65rem', marginBottom: '0.4rem' }}>
+        <button
+          type="button"
+          className="btn-fechar-modal-padrao"
+          onClick={aoFechar}
+          disabled={salvando}
+          title="Fechar janela"
+          aria-label="Fechar janela"
+        >
+          <X size={18} />
+        </button>
+
+        <div style={{ display: 'flex', alignItems: 'center', gap: '0.65rem', marginBottom: '0.4rem', paddingRight: '2rem' }}>
           <div
             style={{
               width: '36px',
@@ -117,7 +165,7 @@ export const ModalDeFerias = ({ aoFechar, aoSalvar }) => {
           >
             <Palmtree size={20} />
           </div>
-          <h3 style={{ margin: 0, fontSize: '1.45rem' }}>Lançar Férias</h3>
+          <h3 id="modal-ferias-titulo" style={{ margin: 0, fontSize: '1.45rem' }}>Lançar Férias</h3>
         </div>
 
         <p className="modal-data" style={{ marginBottom: '1.25rem' }}>
@@ -206,12 +254,37 @@ export const ModalDeFerias = ({ aoFechar, aoSalvar }) => {
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'space-between',
-                marginBottom: '1.15rem',
+                marginBottom: conflitosNoPeriodo.length > 0 ? '0.75rem' : '1.15rem',
               }}
             >
               <span>Duração do período:</span>
               <span>
                 {quantidadeDias} {quantidadeDias === 1 ? 'dia de férias' : 'dias de férias'}
+              </span>
+            </div>
+          )}
+
+          {/* Aviso não bloqueante de conflito de datas para o colaborador */}
+          {conflitosNoPeriodo.length > 0 && (
+            <div
+              style={{
+                background: '#fffbeb',
+                border: '1px solid #fde68a',
+                color: '#92400e',
+                padding: '0.6rem 0.85rem',
+                borderRadius: '8px',
+                fontSize: '0.8rem',
+                fontWeight: 500,
+                display: 'flex',
+                alignItems: 'center',
+                gap: '0.5rem',
+                marginBottom: '1.15rem',
+              }}
+            >
+              <AlertTriangle size={16} style={{ flexShrink: 0 }} />
+              <span>
+                Este colaborador já possui {conflitosNoPeriodo.length}{' '}
+                {conflitosNoPeriodo.length === 1 ? 'registro' : 'registros'} neste período.
               </span>
             </div>
           )}

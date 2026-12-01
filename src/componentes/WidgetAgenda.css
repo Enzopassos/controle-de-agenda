@@ -446,9 +446,11 @@ body:has(.widget-wrapper) #root {
 /* Grade do Mini Calendário */
 .widget-calendario-grade {
   display: grid;
-  grid-template-columns: repeat(7, 1fr);
+  grid-template-columns: repeat(7, minmax(0, 1fr));
   gap: 4px;
   text-align: center;
+  width: 100%;
+  min-width: 0;
 }
 
 .widget-dia-semana {
@@ -461,6 +463,7 @@ body:has(.widget-wrapper) #root {
 
 .widget-dia-celula {
   aspect-ratio: 1;
+  min-width: 0;
   display: flex;
   flex-direction: column;
   align-items: center;

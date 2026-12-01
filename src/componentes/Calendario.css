@@ -372,7 +372,23 @@
   min-width: 0;
   overflow-y: auto;
   overflow-x: hidden;
-  max-height: 110px;
+  max-height: 120px;
+  padding-right: 2px;
+  scrollbar-width: thin;
+  scrollbar-color: #cbd5e1 transparent;
+}
+
+.dia-celula-lista-eventos::-webkit-scrollbar {
+  width: 4px;
+}
+
+.dia-celula-lista-eventos::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.dia-celula-lista-eventos::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 4px;
 }
 
 .badge-evento-celula {
@@ -383,6 +399,7 @@
   width: 100%;
   max-width: 100%;
   min-width: 0;
+  flex-shrink: 0;
   overflow: hidden;
   padding: 0.35rem 0.5rem;
   border-radius: 6px;
