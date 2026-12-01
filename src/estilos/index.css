@@ -385,16 +385,17 @@ body {
 /* Modal */
 .modal-overlay {
   position: fixed;
-  top: 0;
-  left: 0;
-  width: 100vw;
-  height: 100vh;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  padding: 1rem;
   background: rgba(15, 23, 42, 0.4);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
   display: flex;
   justify-content: center;
   align-items: center;
+  overflow-y: auto;
   z-index: 1000;
   opacity: 0;
   animation: fadeIn 0.2s forwards;
@@ -403,12 +404,33 @@ body {
 .modal-conteudo {
   background: white;
   border-radius: 24px;
-  padding: 2.5rem;
+  padding: 2rem 2.25rem;
   width: 100%;
   max-width: 480px;
+  max-height: calc(100vh - 2rem);
+  max-height: calc(100dvh - 2rem);
+  overflow-y: auto;
+  overflow-x: hidden;
   box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
   transform: translateY(20px);
   animation: slideUp 0.3s forwards cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.modal-conteudo::-webkit-scrollbar {
+  width: 6px;
+}
+
+.modal-conteudo::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.modal-conteudo::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 6px;
+}
+
+.modal-conteudo::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
 }
 
 .modal-conteudo h3 {
@@ -431,6 +453,7 @@ body {
   display: flex;
   flex-direction: column;
   gap: 0.5rem;
+  min-width: 0;
 }
 
 .form-grupo label {
@@ -440,6 +463,9 @@ body {
 }
 
 .form-grupo input, .form-grupo select {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
   padding: 0.875rem 1rem;
   border: 2px solid #e2e8f0;
   border-radius: 12px;
@@ -897,5 +923,21 @@ body {
 @media (max-width: 767px) {
   .conteudo-principal {
     padding: 1.25rem 1rem;
+  }
+
+  .modal-overlay {
+    padding: 0.75rem;
+  }
+
+  .modal-conteudo {
+    padding: 1.5rem 1.25rem;
+    border-radius: 18px;
+    max-height: calc(100vh - 1.5rem);
+    max-height: calc(100dvh - 1.5rem);
+  }
+
+  .modal-acoes {
+    margin-top: 1.5rem;
+    flex-wrap: wrap;
   }
 }

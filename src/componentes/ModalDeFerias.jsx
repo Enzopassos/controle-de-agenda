@@ -165,7 +165,7 @@ export const ModalDeFerias = ({ aoFechar, aoSalvar }) => {
           </div>
 
           {/* Intervalo de Datas */}
-          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0.85rem' }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: '0.85rem' }}>
             <div className="form-grupo">
               <label style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
                 <Calendar size={15} color="#64748b" /> Início
